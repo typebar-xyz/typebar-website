@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="/site.css">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+<header>
+  <a class="corner" href="/" aria-label="Typebar home"><img src="/brand/typebar-symbol.svg" alt=""></a>
+  <div class="wordmark"><img src="/brand/typebar-wordmark.svg" alt="typebar"></div>
+  <div class="status"><span></span><em class="full">{{status}}</em><em class="short">{{status_short}}</em></div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="pitch">
+      <h1>{{headline}}</h1>
+      <p class="lede">{{lede}}</p>
+      <form action="/api/subscribe" method="post">
+        <div class="row">
+          <input type="email" name="email" required placeholder="{{form.email}}" aria-label="Email address" autocomplete="email">
+          <button type="submit">{{form.button}}</button>
+        </div>
+        <input class="optional" type="text" name="building" placeholder="{{form.optional}}" aria-label="{{form.optional}}" maxlength="280">
+        <p class="consent">{{form.consent}}</p>
+        <p class="form-status" role="status" aria-live="polite"></p>
+        <input type="hidden" name="consent" value="{{form.consent}}">
+        <div class="cf-turnstile" data-sitekey="{{turnstile_site_key}}" data-appearance="interaction-only" data-theme="light" data-callback="onTurnstile"></div>
+      </form>
+    </div>
+
+    <div class="specimen" data-mode="{{mode}}">
+      <div class="block keep" style="left: 13%; top: 0; width: 77%; height: 300px; background: var(--blu)"></div>
+      <div class="block" style="left: -12px; top: calc(var(--page-bottom, 520px) - 138px); width: 28%; height: 180px; background: var(--inchiostro)"></div>
+      <div class="block" style="right: 0; top: 360px; width: 30%; height: 76px; background: var(--rosso)"></div>
+      <div class="block" style="right: 0; top: 60px; width: 10%; height: 150px; background: var(--giallo)"></div>
+      <div class="page">
+        <div class="modes" role="group" aria-label="Show an example">
+        {{modes}}
+        </div>
+        <h2 class="dim">Chapter one</h2>
+        <p class="dim">The typewriter sat on the desk, <span class="peer sel" style="--peer: var(--celeste)">blue and heavy</span><span class="peer at" style="--peer: var(--blu)" data-name="Léa"></span>. She slipped a sheet beneath the roller.</p>
+        <p>The <span class="hl">typebars</span> rose and fell. <del>The</del> <ins>Line by line, the</ins><span class="plain">The</span> empty page began to fill.<span class="caret"></span></p>
+        <div class="embed"><span class="source">From research/typewriters.md</span><p>A good typist struck the keys five times a second.<span class="caret"></span></p></div>
+        <div class="proposal">Suggestion 1 of 214 <b>Accept</b><b>Reject</b></div>
+        <p class="dim">At the end of the line, the bell <span class="peer at" style="--peer: var(--verde)" data-name="Sam"></span>rang. She returned the carriage and began again.</p>
+        <p class="caption" aria-live="polite">{{caption}}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts">
+{{facts}}
+  </section>
+</main>
+
+<footer>
+  <span class="by">Made by <a href="https://jvelo.at">@jvelo</a></span>
+  <a href="/legal">Legal &amp; privacy</a>
+  <a href="mailto:hello@typebar.xyz">hello@typebar.xyz</a>
+</footer>
+<dialog class="legal" aria-label="Legal &amp; privacy">
+  <form method="dialog"><button class="close">Close</button></form>
+  <article class="prose">
+{{legal}}
+  </article>
+</dialog>
+<script>
+const form = document.querySelector('.pitch form');
+const formText = {{form_text}};
+const status = form.querySelector('.form-status');
+const submit = form.querySelector('button[type="submit"]');
+// Turnstile fills a hidden field with a token. A submit before that waits for it, at most 10 seconds.
+let tokenWaiters = [];
+window.onTurnstile = () => {
+  for (const resolve of tokenWaiters) resolve();
+  tokenWaiters = [];
+};
+const waitForToken = () => {
+  if (form.elements['cf-turnstile-response']?.value) return Promise.resolve();
+  return Promise.race([
+    new Promise((resolve) => tokenWaiters.push(resolve)),
+    new Promise((resolve) => setTimeout(resolve, 10000)),
+  ]);
+};
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  submit.disabled = true;
+  status.textContent = '';
+  form.classList.remove('failed');
+  try {
+    await waitForToken();
+    const response = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+    const result = await response.json();
+    if (!result.ok) throw new Error(result.error);
+    form.classList.add('joined');
+    status.textContent = formText.success;
+  } catch {
+    form.classList.add('failed');
+    status.textContent = formText.error;
+    window.turnstile?.reset();
+  } finally {
+    submit.disabled = false;
+  }
+});
+// Open the legal notice in a dialog. The link still goes to /legal without JavaScript, or in a new tab.
+const legal = document.querySelector('dialog.legal');
+document.querySelector('footer a[href="/legal"]').addEventListener('click', (e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  legal.showModal();
+});
+legal.addEventListener('click', (e) => {
+  if (e.target === legal) legal.close();
+});
+const specimen = document.querySelector('.specimen');
+const caption = specimen.querySelector('.caption');
+const captions = {{captions}};
+const modes = Object.keys(captions);
+const show = (mode) => {
+  specimen.dataset.mode = mode;
+  caption.textContent = captions[mode];
+  for (const b of specimen.querySelectorAll('.modes button')) b.setAttribute('aria-pressed', String(b.dataset.mode === mode));
+};
+const timer = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 :
+  setInterval(() => show(modes[(modes.indexOf(specimen.dataset.mode) + 1) % modes.length]), 4500);
+// Give the page the height of its tallest tab, so that it does not jump when the tab changes.
+const page = specimen.querySelector('.page');
+// Give the caption the height of its longest text too, so that its rule stays in place.
+// The black block hangs 24px below the page.
+const fitHeight = () => {
+  const current = specimen.dataset.mode;
+  page.style.minHeight = '';
+  caption.style.minHeight = '';
+  let tallest = 0;
+  let captionHeight = 0;
+  for (const mode of modes) {
+    specimen.dataset.mode = mode;
+    caption.textContent = captions[mode];
+    tallest = Math.max(tallest, page.offsetHeight);
+    captionHeight = Math.max(captionHeight, caption.offsetHeight);
+  }
+  page.style.minHeight = `${tallest}px`;
+  caption.style.minHeight = `${captionHeight}px`;
+  specimen.style.setProperty('--page-bottom', `${page.offsetTop + tallest}px`);
+  show(current);
+};
+fitHeight();
+document.fonts.ready.then(fitHeight);
+addEventListener('resize', fitHeight);
+specimen.querySelector('.modes').addEventListener('click', (e) => {
+  const mode = e.target.closest('button')?.dataset.mode;
+  if (!mode) return;
+  clearInterval(timer);
+  show(mode);
+});
+</script>
+</body>
+</html>

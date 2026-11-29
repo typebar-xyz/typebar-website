@@ -1,0 +1,18 @@
+{
+  "name": "typebar-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node dev.mjs",
+    "check": "wrangler types && tsc -p .",
+    "deploy": "TURNSTILE_SITE_KEY=0x4AAAAAAGYTBxTM4vd7tYet node build.mjs --production && wrangler deploy",
+    "db:migrate": "wrangler d1 migrations apply typebar-site --remote"
+  },
+  "devDependencies": {
+    "marked": "^18.3.0",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.169.1",
+    "yaml": "^2.9.1"
+  }
+}

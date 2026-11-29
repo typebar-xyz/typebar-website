@@ -1,0 +1,64 @@
+# typebar.xyz
+
+The website of [Typebar](https://typebar.xyz), a rich text engine for web and native editing experiences. For now it is a one-page teaser, a legal notice and a signup form for the closed beta.
+
+The pages are static. One Cloudflare Worker serves them and handles the signup form, with D1 for storage and Turnstile against bots.
+
+## Layout
+
+- `content/index.md`: the words of the landing page. Short strings are in the frontmatter. The headline, the lede and the three blocks are in the body. A block heading carries its swatch: `## Title {swatch="1M+ words" color="blu"}`.
+- `src/index.html`: the landing page markup, with `{{placeholders}}`. The sample document stays in the template, because its text is tied to the markup of each tab.
+- `public/`: styles (`site.css`, shared by all pages), logos and favicons, copied as they are.
+- Every other file in `content/` becomes a plain text page through `src/page.html`: `content/legal.md` becomes `/legal`. The landing page also opens the legal notice in a dialog, from the same file.
+- `build.mjs` fills the templates. A normal build goes to `dist-dev/`, with Cloudflare's Turnstile test key. A production build (`--production`) goes to `dist/`, with the real key. `wrangler deploy` uploads `dist/` only, so a test build cannot go live.
+- `worker/index.ts`: the Worker. It answers `POST /api/subscribe` only; the static files answer everything else.
+- `migrations/`: the D1 schema.
+
+## Develop
+
+Needs Node 24 or later and pnpm.
+
+```sh
+pnpm install
+cp .dev.vars.example .dev.vars
+pnpm dev      # builds, rebuilds on change, runs the Worker with a local database at http://localhost:8000
+pnpm build    # builds dist-dev/ once
+pnpm check    # generates the Worker types and type-checks the Worker
+```
+
+`dev.mjs` applies the migrations to the local database, then runs `wrangler dev`. Set `PORT` to use another port. It does not reload the browser.
+
+## Signup form
+
+- The form posts to `/api/subscribe` with `fetch`. The Worker checks the Turnstile token, then stores the email, the optional "What are you building?" and the consent text in D1.
+- The same address twice gets the same answer, so the form does not tell who is on the list.
+- Turnstile is invisible unless Cloudflare has a doubt about the visitor (`interaction-only`).
+- Locally, Turnstile uses Cloudflare's test keys, which pass everyone: the site key in `build.mjs`, the secret in `.dev.vars`.
+- Each signup sends a notice to `NOTIFY_TO` (`wrangler.jsonc`) through Scaleway Transactional Email, after the response. Locally `SCW_SECRET_KEY` is empty, so no notice goes out.
+
+## Deploy
+
+The Worker needs two secrets, set once with `pnpm exec wrangler secret put <name>`:
+
+- `TURNSTILE_SECRET`: the secret key of the Turnstile widget.
+- `SCW_SECRET_KEY`: a Scaleway API key that may send through Transactional Email.
+
+Then, each time:
+
+```sh
+pnpm run deploy
+```
+
+The `deploy` script carries the widget's site key, which is public. Use `pnpm run deploy`: `pnpm deploy` is a different, built-in pnpm command.
+
+Read the list:
+
+```sh
+pnpm exec wrangler d1 execute typebar-site --remote --command "select email, building, created_at from subscribers where unsubscribed_at is null order by created_at"
+```
+
+## License
+
+All rights reserved. The source is public for reference. The text, the logos and the brand files are not for reuse.
+
+Space Grotesk (`public/fonts/`) is under the SIL Open Font License, in `public/fonts/OFL.txt`.

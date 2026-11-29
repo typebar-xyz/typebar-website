@@ -1,0 +1,34 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "typebar-site",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-25",
+  "observability": { "enabled": true },
+
+  // The Worker runs only for requests that match no file in dist/, such as /api/subscribe.
+  "assets": { "directory": "./dist" },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "typebar-site",
+      "database_id": "effbfd7e-949a-428a-8510-3c364b3026b4",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // The domain must be a zone in the same Cloudflare account.
+  "routes": [{ "pattern": "typebar.xyz", "custom_domain": true }],
+  // Also serve on workers.dev, for tests before the domain resolves.
+  "workers_dev": true,
+
+  // Signup notices, sent through Scaleway Transactional Email.
+  "vars": {
+    "SCW_PROJECT_ID": "b64b7cb2-4630-4718-bdad-d8af3f32fe30",
+    "NOTIFY_FROM": "hello@typebar.xyz",
+    "NOTIFY_TO": "hello@typebar.xyz"
+  }
+
+  // Secrets, set with `wrangler secret put`: TURNSTILE_SECRET, and SCW_SECRET_KEY for the notices.
+  // Locally, in .dev.vars.
+}

@@ -1,0 +1,4 @@
+# Turnstile test secret: every token passes. See https://developers.cloudflare.com/turnstile/troubleshooting/testing/
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+# Empty: no signup notices in local development.
+SCW_SECRET_KEY=

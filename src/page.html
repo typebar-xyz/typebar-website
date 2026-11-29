@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header>
+  <a class="corner" href="/" aria-label="Typebar home"><img src="/brand/typebar-symbol.svg" alt=""></a>
+  <a class="wordmark" href="/"><img src="/brand/typebar-wordmark.svg" alt="typebar"></a>
+  <div class="status"><span></span><em class="full">{{status}}</em><em class="short">{{status_short}}</em></div>
+</header>
+
+<main class="doc">
+  <article class="prose">
+{{content}}
+  </article>
+</main>
+
+<footer>
+  <span class="by">Made by <a href="https://jvelo.at">@jvelo</a></span>
+  <a href="/legal">Legal &amp; privacy</a>
+  <a href="mailto:hello@typebar.xyz">hello@typebar.xyz</a>
+</footer>
+</body>
+</html>
