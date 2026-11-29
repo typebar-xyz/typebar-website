@@ -39,6 +39,15 @@ function turnstileSiteKey() {
   return TEST_SITE_KEY;
 }
 
+// Umami on insights.nesasio.xyz, the same instance as jvelo.at. Only production builds load it, and it
+// counts visits on typebar.xyz only, not on workers.dev or localhost.
+const UMAMI_WEBSITE_ID = 'de55380f-4b37-425b-8ca5-0c24dede2745';
+
+function analytics() {
+  if (!process.argv.includes('--production')) return '';
+  return `<script src="https://insights.nesasio.xyz/script.js" data-website-id="${UMAMI_WEBSITE_ID}" data-domains="typebar.xyz" defer></script>`;
+}
+
 function fill(templatePath, values) {
   const template = readFileSync(templatePath, 'utf8');
   return template.replace(/\{\{([\w.]+)\}\}/g, (_, key) => {
@@ -70,6 +79,7 @@ function renderPage({ data, body }, legal) {
     'form.consent': escape(data.form.consent),
     form_text: JSON.stringify({ success: data.form.success, error: data.form.error }).replace(/</g, '\\u003c'),
     turnstile_site_key: escape(turnstileSiteKey()),
+    analytics: analytics(),
     mode: escape(firstMode),
     caption: escape(first.caption),
     modes: modes
@@ -92,6 +102,7 @@ function renderDoc({ data, body }, site) {
     status: escape(site.status),
     status_short: escape(site.status_short),
     content: marked.parse(body).trim(),
+    analytics: analytics(),
   });
 }
 

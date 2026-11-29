@@ -28,4 +28,4 @@ When you join the beta, we keep your email address and, if you give it, what you
 
 You can access, correct or delete your data, and withdraw your consent, at any time. Write to [hello@typebar.xyz](mailto:hello@typebar.xyz). You can also complain to the CNIL, the French data protection authority: [cnil.fr](https://www.cnil.fr).
 
-This site sets no advertising or analytics cookies.
+This site measures its audience with Umami, self-hosted on a server in France. Umami sets no cookies and keeps no personal data: it counts page views, referrers, countries and browser types. This site sets no advertising cookies.
