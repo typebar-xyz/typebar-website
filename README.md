@@ -9,8 +9,10 @@ The pages are static. One Cloudflare Worker serves them and handles the signup f
 - `content/index.md`: the words of the landing page. Short strings are in the frontmatter. The headline, the lede and the three blocks are in the body. A block heading carries its swatch: `## Title {swatch="1M+ words" color="blu"}`.
 - `src/index.html`: the landing page markup, with `{{placeholders}}`. The sample document stays in the template, because its text is tied to the markup of each tab.
 - `public/`: styles (`site.css`, shared by all pages), logos and favicons, copied as they are.
+- `public/robots.txt`, `sitemap.xml` and `llms.txt` are written by hand. Update them when a page is added or the copy changes.
+- `public/social-card.png` is the sharing preview (Open Graph and X). Its source is `src/social-card.html`. Render it again with `node scripts/social-card.mjs`, which uses the local Chrome.
 - Every other file in `content/` becomes a plain text page through `src/page.html`: `content/legal.md` becomes `/legal`. The landing page also opens the legal notice in a dialog, from the same file.
-- `build.mjs` fills the templates. A normal build goes to `dist-dev/`, with Cloudflare's Turnstile test key. A production build (`--production`) goes to `dist/`, with the real key. `wrangler deploy` uploads `dist/` only, so a test build cannot go live.
+- `build.mjs` fills the templates and adds the canonical link and the sharing tags to each page. A normal build goes to `dist-dev/`, with Cloudflare's Turnstile test key. A production build (`--production`) goes to `dist/`, with the real key. `wrangler deploy` uploads `dist/` only, so a test build cannot go live.
 - Production builds load Umami from `insights.nesasio.xyz` (website ID in `build.mjs`). It sets no cookies and counts visits on `typebar.xyz` only. Local builds leave it out.
 - `worker/index.ts`: the Worker. It answers `POST /api/subscribe` only; the static files answer everything else.
 - `migrations/`: the D1 schema.

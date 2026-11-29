@@ -1,0 +1,19 @@
+# Typebar
+
+> Typebar is a rich text engine for building web and native editing experiences. It handles its own layout and stays fast on million-word documents. It is in closed beta. The first public release is planned for 2027.
+
+- Built for scale: a million-word manuscript should feel as responsive as a short note.
+- One editing model: suggestions, generated text and excerpts from other documents are part of the editing experience, with control over what users can edit. Agents work through the same API as users.
+- Renderer independence: Typebar is not tied to the browser. It runs in web and native applications, with a built-in renderer or your own, and has no runtime dependencies.
+
+There is no public documentation, package or source code yet. To join the closed beta, sign up at https://typebar.xyz. To get in touch, write to hello@typebar.xyz.
+
+## Pages
+
+- [Typebar](https://typebar.xyz/): the landing page and the beta signup form
+- [Legal & privacy](https://typebar.xyz/legal): publisher, host, and the data the signup form collects
+
+## Optional
+
+- [GitHub organization](https://github.com/typebar-xyz)
+- [Website source](https://github.com/typebar-xyz/typebar-website)

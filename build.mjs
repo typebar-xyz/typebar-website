@@ -48,6 +48,26 @@ function analytics() {
   return `<script src="https://insights.nesasio.xyz/script.js" data-website-id="${UMAMI_WEBSITE_ID}" data-domains="typebar.xyz" defer></script>`;
 }
 
+const ORIGIN = 'https://typebar.xyz';
+
+/** Returns the canonical link and the Open Graph and X card tags of a page. */
+function shareTags(path, title, description) {
+  const url = `${ORIGIN}${path}`;
+  return [
+    `<link rel="canonical" href="${url}">`,
+    `<meta property="og:type" content="website">`,
+    `<meta property="og:site_name" content="Typebar">`,
+    `<meta property="og:url" content="${url}">`,
+    `<meta property="og:title" content="${title}">`,
+    `<meta property="og:description" content="${description}">`,
+    `<meta property="og:image" content="${ORIGIN}/social-card.png">`,
+    `<meta property="og:image:width" content="1200">`,
+    `<meta property="og:image:height" content="630">`,
+    `<meta property="og:image:alt" content="The Typebar logo and the tagline: Rich text for any surface.">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+  ].join('\n');
+}
+
 function fill(templatePath, values) {
   const template = readFileSync(templatePath, 'utf8');
   return template.replace(/\{\{([\w.]+)\}\}/g, (_, key) => {
@@ -66,9 +86,12 @@ function renderPage({ data, body }, legal) {
   const [firstMode, first] = modes[0];
   const captions = Object.fromEntries(modes.map(([key, mode]) => [key, mode.caption]));
 
+  const title = escape(data.title);
+  const description = escape(data.description ?? stripTags(lede));
   const values = {
-    title: escape(data.title),
-    description: escape(data.description ?? stripTags(lede)),
+    title,
+    description,
+    share: shareTags('/', title, description),
     status: escape(data.status),
     status_short: escape(data.status_short),
     headline: marked.parseInline(headline),
@@ -95,10 +118,13 @@ function renderPage({ data, body }, legal) {
 }
 
 /** Renders a plain text page, such as the legal notice. The header status comes from the landing page. */
-function renderDoc({ data, body }, site) {
+function renderDoc({ data, body }, site, path) {
+  const title = escape(data.title);
+  const description = escape(data.description);
   return fill('src/page.html', {
-    title: escape(data.title),
-    description: escape(data.description),
+    title,
+    description,
+    share: shareTags(`/${path}`, title, description),
     status: escape(site.status),
     status_short: escape(site.status_short),
     content: marked.parse(body).trim(),
@@ -120,7 +146,7 @@ export function build() {
   for (const file of readdirSync('content')) {
     if (file === 'index.md' || !file.endsWith('.md')) continue;
     const out = `${OUT}/${file.replace(/\.md$/, '.html')}`;
-    writeFileSync(out, renderDoc(readContent(`content/${file}`), index.data));
+    writeFileSync(out, renderDoc(readContent(`content/${file}`), index.data, file.replace(/\.md$/, '')));
     console.log(`Built ${out}`);
   }
 }

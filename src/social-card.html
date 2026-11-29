@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- The social sharing card, 1200 by 630. To render public/social-card.png: node scripts/social-card.mjs -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: 'Space Grotesk'; src: url('../public/fonts/SpaceGrotesk-Variable.woff2') format('woff2'); font-weight: 300 700; }
+body { margin: 0; }
+.card {
+  width: 1200px; height: 630px; position: relative; overflow: hidden;
+  background: #F1EADB; color: #1C1B19;
+  font-family: 'Space Grotesk', sans-serif; font-feature-settings: 'ss01', 'ss03';
+}
+header { height: 88px; display: flex; border-bottom: 3px solid #1C1B19; }
+.corner { width: 88px; display: grid; place-items: center; border-right: 3px solid #1C1B19; }
+.corner img { width: 64px; height: 64px; display: block; }
+.wordmark { display: flex; align-items: center; padding-left: 32px; }
+.wordmark img { width: 152px; display: block; position: relative; top: 3px; }
+h1 { width: 600px; margin: 0; font-size: 88px; font-weight: 700; line-height: 1.02; letter-spacing: -0.03em; }
+p { width: 580px; margin: 0; font-size: 36px; line-height: 1.3; letter-spacing: -0.01em; text-wrap: balance; }
+.block {
+  position: absolute; right: 72px; top: 160px; width: 380px; height: 398px; padding: 36px;
+  box-sizing: border-box; background: #1F4E9A;
+  display: flex; align-items: flex-end; justify-content: flex-end;
+}
+.block svg { width: 160px; height: 160px; display: block; }
+/* Centered on the height of the block. */
+.copy { position: absolute; left: 72px; top: 160px; height: 398px; display: flex; flex-direction: column; justify-content: center; gap: 36px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <header>
+    <div class="corner"><img src="../public/brand/typebar-symbol.svg" alt=""></div>
+    <div class="wordmark"><img src="../public/brand/typebar-wordmark.svg" alt=""></div>
+  </header>
+  <div class="copy">
+    <h1>Rich text for any surface.</h1>
+    <p>A rich text engine for web and native apps.</p>
+  </div>
+  <div class="block">
+    <svg viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#F1EADB" d="M4 1h3v1h-3zM9 1h3v1h-3zM7 2h2v12h-2zM4 14h3v1h-3zM9 14h3v1h-3z"/></svg>
+  </div>
+</div>
+</body>
+</html>
