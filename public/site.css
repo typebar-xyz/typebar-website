@@ -19,6 +19,8 @@
   --mono: 'Space Mono', ui-monospace, monospace;
   --serif: 'Newsreader', Georgia, serif;
   --gutter: 56px;
+  /* Side padding. Above 1440px of width, it grows, so that the content stays centered. The rules stay full width. */
+  --side: max(var(--gutter), calc((100% - 1440px) / 2 + var(--gutter)));
 }
 * { box-sizing: border-box; }
 html { background: var(--carta); }
@@ -66,7 +68,7 @@ header {
   display: grid;
   grid-template-columns: minmax(0, 640fr) minmax(0, 600fr);
   gap: 64px;
-  padding: 96px var(--gutter) 104px;
+  padding: 96px var(--side) 104px;
   border-bottom: var(--rule);
 }
 .pitch { display: flex; flex-direction: column; gap: 32px; justify-content: center; }
@@ -207,7 +209,7 @@ ins { text-decoration: none; background: var(--celeste); }
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 32px;
-  padding: 96px var(--gutter);
+  padding: 96px var(--side);
   border-bottom: var(--rule);
 }
 .fact { display: flex; flex-direction: column; gap: 18px; container-type: inline-size; }
@@ -232,14 +234,14 @@ footer {
   display: flex;
   flex-wrap: wrap;
   gap: 12px 32px;
-  padding: 32px var(--gutter) 48px;
+  padding: 32px var(--side) 48px;
   font-family: var(--mono);
   font-size: 14px;
 }
 footer a { color: var(--inchiostro); }
 footer .by { margin-right: auto; }
 
-.doc { padding: 80px var(--gutter) 96px; border-bottom: var(--rule); }
+.doc { padding: 80px var(--side) 96px; border-bottom: var(--rule); }
 dialog.legal {
   width: min(720px, calc(100% - 2 * var(--gutter)));
   max-height: calc(100dvh - 64px);
@@ -276,7 +278,7 @@ dialog.legal .close:hover { background: var(--inchiostro); color: var(--carta); 
 .prose ul { padding-left: 20px; }
 @media (max-width: 900px) {
   :root { --gutter: 20px; }
-  .doc { padding: 48px var(--gutter) 56px; }
+  .doc { padding: 48px var(--side) 56px; }
   dialog.legal { padding: 28px 20px 32px; }
   dialog.legal .close { top: 24px; right: 20px; }
   dialog.legal .prose h1 { font-size: 28px; }
