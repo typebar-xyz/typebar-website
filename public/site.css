@@ -299,6 +299,31 @@ dialog.legal .close:hover { background: var(--inchiostro); color: var(--carta); 
 .prose p, .prose li { font-size: 17px; line-height: 1.6; }
 .prose p, .prose ul { margin: 0 0 14px; }
 .prose ul { padding-left: 20px; }
+/* Between 1120px and 1280px, the sample page is wider in its column, so that its tabs and the
+   suggestion bar fit. */
+@media (max-width: 1279px) {
+  .page { left: 4%; width: 88%; }
+  .proposal { gap: 10px; font-size: 12px; }
+}
+/* Below 1120px, the two columns of the hero are too narrow for the sample page. */
+@media (max-width: 1119px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .proposal { gap: 8px; font-size: 12px; }
+  .proposal b { padding: 3px 6px; }
+  /* One column, centered. The text stays aligned to the left of it. */
+  .pitch, .specimen { width: 100%; max-width: 640px; justify-self: center; }
+  .lede, form { max-width: none; }
+  /* The page is 10px narrower than the form on each side. The blocks reach a little into the side
+     margins. Their right edges differ: the yellow one reaches furthest. */
+  .specimen { min-height: 0; padding: 56px 0 48px; }
+  .specimen .block { inset: auto; width: auto; }
+  .specimen .blue { top: 16px; left: 22%; right: -4px; height: 190px; }
+  .specimen .yellow { top: 196px; right: -10px; width: 22%; height: 120px; }
+  .specimen .ink { bottom: 0; left: -8px; width: 42%; height: 160px; }
+  .specimen .red { bottom: 16px; right: -7px; width: 36%; height: 84px; }
+  .page { min-height: 0; position: relative; left: 10px; top: 0; width: calc(100% - 20px); padding: 24px 20px; gap: 10px; }
+  .modes button { font-size: 12px; }
+}
 @media (max-width: 900px) {
   :root { --gutter: 20px; }
   .doc { padding: 48px var(--side) 56px; }
@@ -314,25 +339,15 @@ dialog.legal .close:hover { background: var(--inchiostro); color: var(--carta); 
   .status span { display: none; }
   .status .full { display: none; }
   .status .short { display: inline; }
-  .proposal { gap: 8px; font-size: 12px; }
-  .proposal b { padding: 3px 6px; }
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 48px; padding-bottom: 32px; }
+  .hero { padding-top: 48px; padding-bottom: 32px; }
   .lede { font-size: 19px; }
+  input { font-size: 15px; padding: 0 14px; }
+  .facts { grid-template-columns: minmax(0, 640px); justify-content: center; padding-top: 56px; padding-bottom: 56px; }
+  .fact .swatch { height: 116px; font-size: 52px; }
+}
+@media (max-width: 600px) {
+  .proposal { gap: 6px; font-size: 11px; }
+  .modes { display: grid; grid-template-columns: 1fr 1fr; }
   .row { flex-direction: column; }
   .row input { flex: none; border-right: var(--rule); border-bottom: 0; }
-  input { font-size: 15px; padding: 0 14px; }
-  .specimen { min-height: 0; }
-  /* The page is 10px narrower than the form on each side. The blocks reach a little into the side margins. Their right
-     edges differ: the yellow one reaches furthest, and stops 10px from the screen edge. */
-  .specimen { padding: 56px 0 48px; }
-  .specimen .block { inset: auto; width: auto; }
-  .specimen .blue { top: 16px; left: 22%; right: -4px; height: 190px; }
-  .specimen .yellow { top: 196px; right: -10px; width: 22%; height: 120px; }
-  .specimen .ink { bottom: 0; left: -8px; width: 42%; height: 160px; }
-  .specimen .red { bottom: 16px; right: -7px; width: 36%; height: 84px; }
-  .page { min-height: 0; position: relative; left: 10px; top: 0; width: calc(100% - 20px); padding: 24px 20px; gap: 10px; }
-  .modes { display: grid; grid-template-columns: 1fr 1fr; }
-  .modes button { font-size: 12px; }
-  .facts { grid-template-columns: minmax(0, 1fr); padding-top: 56px; padding-bottom: 56px; }
-  .fact .swatch { height: 116px; font-size: 52px; }
 }
