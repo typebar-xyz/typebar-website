@@ -11,10 +11,11 @@ The pages are static. One Cloudflare Worker serves them and handles the signup f
 - `public/`: styles (`site.css`, shared by all pages), logos and favicons, copied as they are.
 - `public/robots.txt`, `sitemap.xml` and `llms.txt` are written by hand. Update them when a page is added or the copy changes.
 - `public/social-card.png` is the sharing preview (Open Graph and X). Its source is `src/social-card.html`. Render it again with `node scripts/social-card.mjs`, which uses the local Chrome.
-- Every other file in `content/` becomes a plain text page through `src/page.html`: `content/legal.md` becomes `/legal`. The landing page also opens the legal notice in a dialog, from the same file.
+- Every other file in `content/` becomes a plain text page through `src/page.html`: `content/legal.md` becomes `/legal`. A page with `noindex: true` in its frontmatter gets no sharing tags and tells search engines to skip it. The landing page also opens the legal notice in a dialog, from the same file.
 - `build.mjs` fills the templates and adds the canonical link and the sharing tags to each page. A normal build goes to `dist-dev/`, with Cloudflare's Turnstile test key. A production build (`--production`) goes to `dist/`, with the real key. `wrangler deploy` uploads `dist/` only, so a test build cannot go live.
 - Production builds load Umami from `insights.nesasio.xyz` (website ID in `build.mjs`). It sets no cookies and counts visits on `typebar.xyz` only. Local builds leave it out.
-- `worker/index.ts`: the Worker. It answers `POST /api/subscribe` only; the static files answer everything else.
+- `src/_headers`: the security and cache headers of the static files. The build adds the hashes of the inline scripts to its Content Security Policy and writes it to the output folder. A new outside script or service must be added to the policy.
+- `worker/index.ts`: the Worker. It answers `POST /api/subscribe`, and answers any other address that matches no file with the 404 page (`content/404.md`).
 - `migrations/`: the D1 schema.
 
 ## Develop
@@ -64,4 +65,4 @@ pnpm exec wrangler d1 execute typebar-site --remote --command "select email, bui
 
 All rights reserved. The source is public for reference. The text, the logos and the brand files are not for reuse.
 
-Space Grotesk (`public/fonts/`) is under the SIL Open Font License, in `public/fonts/OFL.txt`.
+The fonts in `public/fonts/` (Space Grotesk, Space Mono and Newsreader) are under the SIL Open Font License. The license of each is in `public/fonts/OFL-<name>.txt`.

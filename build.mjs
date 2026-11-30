@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { marked } from 'marked';
 import { parse as parseYaml } from 'yaml';
@@ -124,7 +125,7 @@ function renderDoc({ data, body }, site, path) {
   return fill('src/page.html', {
     title,
     description,
-    share: shareTags(`/${path}`, title, description),
+    share: data.noindex ? '<meta name="robots" content="noindex">' : shareTags(`/${path}`, title, description),
     status: escape(site.status),
     status_short: escape(site.status_short),
     content: marked.parse(body).trim(),
@@ -149,6 +150,19 @@ export function build() {
     writeFileSync(out, renderDoc(readContent(`content/${file}`), index.data, file.replace(/\.md$/, '')));
     console.log(`Built ${out}`);
   }
+  writeHeaders();
+}
+
+/** Writes the _headers file, with the hash of each inline script of the built pages. */
+function writeHeaders() {
+  const hashes = new Set();
+  for (const file of readdirSync(OUT)) {
+    if (!file.endsWith('.html')) continue;
+    for (const [, script] of readFileSync(`${OUT}/${file}`, 'utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+      hashes.add(`'sha256-${createHash('sha256').update(script).digest('base64')}'`);
+    }
+  }
+  writeFileSync(`${OUT}/_headers`, fill('src/_headers', { script_hashes: [...hashes].join(' ') }));
 }
 
 if (import.meta.main) build();

@@ -6,7 +6,7 @@
   "observability": { "enabled": true },
 
   // The Worker runs only for requests that match no file in dist/, such as /api/subscribe.
-  "assets": { "directory": "./dist" },
+  "assets": { "directory": "./dist", "binding": "ASSETS" },
 
   "d1_databases": [
     {

@@ -4,6 +4,25 @@
   font-weight: 300 700;
   font-display: swap;
 }
+/* Space Mono and Newsreader: the latin subsets from Google Fonts, served from this site. */
+@font-face {
+  font-family: 'Space Mono';
+  src: url('/fonts/SpaceMono-Regular-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Mono';
+  src: url('/fonts/SpaceMono-Bold-latin.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Newsreader';
+  src: url('/fonts/Newsreader-Variable-latin.woff2') format('woff2');
+  font-weight: 400 600;
+  font-display: swap;
+}
 :root {
   --carta: #F1EADB;
   --inchiostro: #1C1B19;
@@ -125,6 +144,10 @@ button:disabled { opacity: 0.6; cursor: progress; }
 
 .specimen { position: relative; min-height: 600px; }
 .block { position: absolute; }
+.blue { left: 13%; top: 0; width: 77%; height: 300px; background: var(--blu); }
+.ink { left: -12px; top: calc(var(--page-bottom, 520px) - 138px); width: 28%; height: 180px; background: var(--inchiostro); }
+.red { right: 0; top: 360px; width: 30%; height: 76px; background: var(--rosso); }
+.yellow { right: 0; top: 60px; width: 10%; height: 150px; background: var(--giallo); }
 .page {
   position: absolute;
   left: 9%;
@@ -293,15 +316,21 @@ dialog.legal .close:hover { background: var(--inchiostro); color: var(--carta); 
   .status .short { display: inline; }
   .proposal { gap: 8px; font-size: 12px; }
   .proposal b { padding: 3px 6px; }
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-top: 48px; padding-bottom: 56px; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 48px; padding-bottom: 32px; }
   .lede { font-size: 19px; }
   .row { flex-direction: column; }
   .row input { flex: none; border-right: var(--rule); border-bottom: 0; }
   input { font-size: 15px; padding: 0 14px; }
-  .specimen { min-height: 0; padding: 24px 0 24px 16px; }
-  .specimen .block { display: none; }
-  .specimen .block.keep { display: block; }
-  .page { min-height: 0; position: relative; left: 0; top: 0; width: 100%; padding: 28px 24px; }
+  .specimen { min-height: 0; }
+  /* The page is 10px narrower than the form on each side. The blocks reach a little into the side margins. Their right
+     edges differ: the yellow one reaches furthest, and stops 10px from the screen edge. */
+  .specimen { padding: 56px 0 48px; }
+  .specimen .block { inset: auto; width: auto; }
+  .specimen .blue { top: 16px; left: 22%; right: -4px; height: 190px; }
+  .specimen .yellow { top: 196px; right: -10px; width: 22%; height: 120px; }
+  .specimen .ink { bottom: 0; left: -8px; width: 42%; height: 160px; }
+  .specimen .red { bottom: 16px; right: -7px; width: 36%; height: 84px; }
+  .page { min-height: 0; position: relative; left: 10px; top: 0; width: calc(100% - 20px); padding: 24px 20px; gap: 10px; }
   .modes { display: grid; grid-template-columns: 1fr 1fr; }
   .modes button { font-size: 12px; }
   .facts { grid-template-columns: minmax(0, 1fr); padding-top: 56px; padding-bottom: 56px; }

@@ -68,10 +68,16 @@ async function subscribe(request: Request, env: Env, ctx: ExecutionContext): Pro
   return json({ ok: true });
 }
 
+// Answers with the 404 page of the site.
+async function notFound(request: Request, env: Env): Promise<Response> {
+  const page = await env.ASSETS.fetch(new URL('/404', request.url));
+  return new Response(page.body, { status: 404, headers: page.headers });
+}
+
 export default {
   async fetch(request, env, ctx): Promise<Response> {
     const { pathname } = new URL(request.url);
-    if (pathname !== '/api/subscribe') return new Response('Not found', { status: 404 });
+    if (pathname !== '/api/subscribe') return notFound(request, env);
     if (request.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: { allow: 'POST' } });
     try {
       return await subscribe(request, env, ctx);
